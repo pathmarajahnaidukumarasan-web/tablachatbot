@@ -16,10 +16,26 @@ import os
 import json
 import datetime
 from flask import Flask, render_template, request, jsonify, session
+from werkzeug.middleware.proxy_fix import ProxyFix
 from anthropic import Anthropic
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-me")
+
+# Render (and most PaaS hosts) sit behind a reverse proxy that terminates
+# HTTPS and forwards plain HTTP internally. Without this, Flask can't tell
+# the real request was HTTPS, which breaks secure session cookies — the
+# session then silently fails to persist between requests once deployed,
+# even though it works fine locally.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+
+app.config.update(
+    SESSION_COOKIE_SAMESITE="Lax",
+    # Render sets a RENDER env var automatically — only require HTTPS-only
+    # cookies when actually deployed there, so local http://127.0.0.1 testing
+    # isn't affected.
+    SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")),
+)
 
 MODEL = "claude-sonnet-4-6"
 
