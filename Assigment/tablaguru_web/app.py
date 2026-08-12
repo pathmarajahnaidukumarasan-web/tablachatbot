@@ -16,6 +16,7 @@ import os
 import json
 import datetime
 from flask import Flask, render_template, request, jsonify, session
+from flask_session import Session
 from werkzeug.middleware.proxy_fix import ProxyFix
 from anthropic import Anthropic
 
@@ -28,6 +29,16 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-me")
 # session then silently fails to persist between requests once deployed,
 # even though it works fine locally.
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+
+# We store a fair amount in the session (tabla reference text, conversation
+# history) — by default Flask packs all of that into the cookie itself,
+# which has a hard 4KB browser limit and silently gets rejected once
+# exceeded. Flask-Session instead stores the data server-side (as files
+# here) and only keeps a small session ID in the cookie.
+app.config["SESSION_TYPE"] = "filesystem"
+app.config["SESSION_FILE_DIR"] = os.path.join(os.path.dirname(__file__), "flask_session_data")
+app.config["SESSION_PERMANENT"] = False
+Session(app)
 
 app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",
