@@ -1,0 +1,9 @@
+# Logs and local session data — don't commit these
+tablaguru_logs/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment files (never commit API keys)
+.env
