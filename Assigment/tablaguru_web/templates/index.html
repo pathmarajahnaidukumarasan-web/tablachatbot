@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TablaGuru AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <h2>Session Setup</h2>
+
+    <label for="name">Your name</label>
+    <input type="text" id="name" value="Student">
+
+    <label for="title">How should I address you?</label>
+    <select id="title">
+      <option value="">No title</option>
+      <option value="Mr.">Mr.</option>
+      <option value="Ms.">Ms.</option>
+    </select>
+
+    <label for="skill">Skill level</label>
+    <select id="skill">
+      <option value="beginner">beginner</option>
+      <option value="intermediate">intermediate</option>
+      <option value="advanced">advanced</option>
+    </select>
+
+    <label for="goal">Learning goal / timeframe</label>
+    <input type="text" id="goal" value="no fixed goal">
+
+    <button id="startBtn">Start / Restart Session</button>
+
+    <div class="commands-help">
+      <strong>Available commands:</strong>
+      <ul>
+        <li><code>hi</code> / <code>hello</code></li>
+        <li><code>history</code></li>
+        <li><code>made</code></li>
+        <li><code>special</code></li>
+        <li><code>uses</code></li>
+        <li><code>parts</code></li>
+        <li><code>masters</code></li>
+        <li><code>tuning</code></li>
+        <li><code>taals</code></li>
+        <li><code>teentaal</code> / <code>ektaal</code> / <code>jhaptaal</code> / <code>rupak</code></li>
+        <li><code>summary</code></li>
+        <li><code>help</code></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="chat-area">
+    <header class="app-header">
+      <svg width="46" height="46" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="24" r="14" fill="none" stroke="#C97D3F" stroke-width="2.5"/>
+        <circle cx="16" cy="24" r="8" fill="none" stroke="#D9A44A" stroke-width="1.5"/>
+        <circle cx="34" cy="24" r="10" fill="none" stroke="#C97D3F" stroke-width="2.5"/>
+        <circle cx="34" cy="24" r="5" fill="none" stroke="#D9A44A" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div class="title">TablaGuru AI</div>
+        <div class="subtitle">Your Hindustani Tabla learning companion</div>
+      </div>
+    </header>
+
+    <div id="messages" class="messages"></div>
+
+    <div class="input-row">
+      <input type="text" id="userInput" placeholder="Ask TablaGuru something..." disabled>
+      <button id="sendBtn" disabled>Send</button>
+    </div>
+  </main>
+
+  <aside class="avatar-panel">
+    <div id="avatarCircle" class="avatar-circle">
+      <svg viewBox="0 0 120 120" width="100" height="100">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#3a2c4d" stroke-width="2"/>
+        <circle cx="60" cy="38" r="16" fill="#241b30" stroke="#D9A44A" stroke-width="2"/>
+        <rect x="34" y="58" width="52" height="34" rx="14" fill="#241b30" stroke="#C97D3F" stroke-width="2"/>
+        <rect x="30" y="88" width="26" height="16" rx="6" fill="#1e1728" stroke="#C97D3F" stroke-width="1.5"/>
+        <rect x="64" y="88" width="26" height="16" rx="6" fill="#1e1728" stroke="#C97D3F" stroke-width="1.5"/>
+      </svg>
+      <div id="soundRing" class="sound-ring"></div>
+    </div>
+    <div class="avatar-name">TablaGuru</div>
+    <div id="avatarStatus" class="avatar-status">Idle</div>
+
+    <button id="voiceToggle" class="voice-toggle">🔊 Voice: On</button>
+  </aside>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
